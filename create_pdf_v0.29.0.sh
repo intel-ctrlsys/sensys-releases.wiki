@@ -17,7 +17,7 @@ find . -name '*.md' | grep -v _Sidebar | grep -v _Footer | egrep '^./[1234]-' | 
     echo "generating PDF for $i..."
     pandoc --from markdown_github -t latex --listings --standalone --latex-engine=xelatex --template=template.tex -o pdfs/`basename $i`.pdf pdfs/`basename $i`
 done
-echo -e "Version $1 User Guide\n======\n* [1 ORCM](1-ORCM)\n* [2 Build and Installation Guide](2-Build-and-Installation-Guide)\n* [3 ORCM User Guide](3-ORCM-User-Guide)\n* [4 Developer Guide](4-Developer-Guide)"  > pdfs/title.md
+echo -e "Version $1 User Guide\n======\n* [1 Sensys](1-Sensys)\n* [2 Build and Installation Guide](2-Build-and-Installation-Guide)\n* [3 Sensys User Guide](3-Sensys-User-Guide)\n* [4 Developer Guide](4-Developer-Guide)"  > pdfs/title.md
 echo -e "Version $1 Release Notes\n======" | cat - ReleaseNotes/V$1-release-notes.md > pdfs/v$1-release-notes.md
 pandoc --from markdown_github -t latex --listings --standalone --latex-engine=xelatex --template=template.tex -o pdfs/00v$1-release-notes.pdf pdfs/v$1-release-notes.md
 pandoc --from markdown_github -t latex --listings --standalone --latex-engine=xelatex --template=template.tex -o pdfs/02-title.pdf pdfs/title.md
@@ -33,7 +33,7 @@ if [ $rewrite_topics_file ]; then
     done
     ls *pdf | xargs > ../v"$1"_topics.txt
 fi
-pdftk `cat ../v$1_topics.txt` cat output out.pdf
-#pdfjoin --paper letter --outfile out.pdf `cat ../v0.29_topics.txt`
+#pdftk `cat ../v$1_topics.txt` cat output out.pdf
+pdfjoin --paper letter --outfile out.pdf `cat ../v0.29.0_topics.txt`
 cd ..
-cp -f pdfs/out.pdf orcm-release-$1.pdf
+cp -f pdfs/out.pdf sensys-release-$1.pdf
